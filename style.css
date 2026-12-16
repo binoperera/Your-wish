@@ -115,3 +115,18 @@ section{scroll-margin-top:40px}
 #musicbtn.wait{animation:mpulse 1.8s infinite}
 @keyframes mpulse{0%{box-shadow:0 0 0 0 rgba(244,213,141,.6)}100%{box-shadow:0 0 0 16px rgba(244,213,141,0)}}
 #musiclab{position:fixed;right:72px;bottom:26px;z-index:70;font-size:14px;color:var(--gold);background:rgba(15,10,20,.6);padding:6px 12px;border-radius:999px;pointer-events:none;animation:mpulse 1.8s infinite}
+
+/* lock-screen mini game */
+#playbtn{margin-top:4px}
+#game{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;
+  background:radial-gradient(ellipse at top,var(--bg1),var(--bg2) 85%)}
+#game[hidden]{display:none}
+.ghead{display:flex;align-items:center;gap:14px;justify-content:space-between;width:min(360px,100%);margin-bottom:8px;font-size:18px;color:var(--gold)}
+.ghead b{font-size:26px;color:var(--ink)}
+#gclose{background:rgba(255,248,236,.14);color:var(--ink);border:1px solid rgba(255,248,236,.3);width:36px;height:36px;padding:0;font-size:16px;border-radius:50%}
+.gwrap{position:relative}
+#gcanvas{display:block;border-radius:18px;border:1px solid var(--line);background:rgba(255,248,236,.06);touch-action:none;cursor:none}
+#gover{position:absolute;inset:0;border-radius:18px;background:rgba(10,8,16,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px}
+#gover[hidden]{display:none}
+#gover b{font-size:28px;color:var(--gold)}
+#gover p{margin:0 0 12px}
