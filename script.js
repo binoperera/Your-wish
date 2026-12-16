@@ -87,36 +87,11 @@
   no.addEventListener('touchstart',dodge,{passive:false});
   no.addEventListener('click',dodge);
 
-  // yes + reply
-  var choice='';
+  // yes -> go to the celebration page
   yes.addEventListener('click',function(){
     $('btns').style.display='none';no.style.display='none';hint.style.display='none';
-    $('q').textContent='💖';
-    $('after').style.display='block';
-    confetti();$('after').scrollIntoView({behavior:'smooth',block:'start'});
-    build();
-  });
-  $('opts').addEventListener('click',function(e){
-    var b=e.target.closest('.opt');if(!b)return;
-    document.querySelectorAll('.opt').forEach(function(o){o.setAttribute('aria-pressed','false')});
-    b.setAttribute('aria-pressed','true');choice=b.dataset.v;build();
-  });
-  $('day').addEventListener('input',build);$('time').addEventListener('input',build);
-  function text(){
-    var t="Yes, I'd love to go on a date with you! 💖";
-    if(choice)t+="\nI pick: "+choice+".";
-    if($('day').value)t+="\nDay: "+$('day').value+($('time').value?" at "+$('time').value:"")+".";
-    t+="\nMerry Christmas 🎄"+(her?" - "+her:"");
-    return t;
-  }
-  function build(){
-    var m=$('msg');m.style.display='block';m.textContent=text();
-    var wa=$('wa'),n=(CONFIG.whatsapp||'').replace(/\D/g,'');
-    if(n){wa.style.display='inline-block';wa.href='https://wa.me/'+n+'?text='+encodeURIComponent(text())}
-  }
-  $('copy').addEventListener('click',function(){
-    build();var b=this;
-    try{navigator.clipboard.writeText(text()).then(function(){b.textContent='Copied! Paste it to me 💌'},function(){b.textContent='Select the text above and copy it 💌'})}
-    catch(e){b.textContent='Select the text above and copy it 💌'}
+    $('q').textContent='You said yes! 💖';
+    confetti();
+    setTimeout(function(){window.location.href='yes.html'},1600);
   });
 })();
