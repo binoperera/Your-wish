@@ -23,6 +23,7 @@
   var ob=$('openbtn'),busy=false;
   if(ob)ob.addEventListener('click',function(e){
     e.preventDefault();if(busy)return;busy=true;
+    if(window.Music)Music.auto('xmas');
     var o=$('opening');o.className='go';confetti();
     setTimeout(function(){
       var w=$('wish');w.classList.add('in');
@@ -31,6 +32,7 @@
     },1100);
     setTimeout(function(){o.className='';busy=false},2100);
   });
+  if(window.Music)Music.auto('xmas');
   // lock screen extras
   var cols=['#e0475b','#f4d58d','#7bd88f','#6ec6ff','#ff9fb2'],L=document.querySelector('.lights'),li='';
   for(var k=0;k<14;k++)li+='<i style="position:relative;background:'+cols[k%5]+';box-shadow:0 0 10px '+cols[k%5]+';animation-delay:'+(k%5)*.3+'s"></i>';
