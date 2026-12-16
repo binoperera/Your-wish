@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Something for you 🎄</title>
+<meta name="description" content="A little Christmas surprise, made just for you.">
+<meta property="og:title" content="Something for you 🎄">
+<meta property="og:description" content="A little Christmas surprise, made just for you.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div id="lock" style="display:none">
+  <div class="gift" aria-hidden="true">🎁</div>
+  <div class="eyebrow" style="margin-top:14px">Not yet</div>
+  <h1 style="font-size:clamp(32px,8vw,54px)">Your surprise is wrapped</h1>
+  <p class="lead">It unlocks on Christmas, right at midnight. Come back then 🎄</p>
+  <div class="count" id="count2" aria-label="Time until it opens"></div>
+</div>
+
+<nav aria-label="Sections">
+  <a href="#home">Home</a><a href="#wish">My wish</a><a href="#reasons">Reasons</a><a href="#wishes">Wishes</a><a href="#ask">Question</a>
+</nav>
+
+<section id="home">
+  <div class="star" aria-hidden="true">⭐</div>
+  <div class="eyebrow">Merry Christmas</div>
+  <h1 id="title">Hey you</h1>
+  <p class="lead">I made this just for you. It's a little website with a wish, a few things I've noticed, and one question at the end.</p>
+  <div class="count" id="count" aria-label="Time until Christmas"></div>
+  <a class="btn primary" href="#wish">Open your surprise 🎁</a>
+  <div class="down" aria-hidden="true">⌄</div>
+</section>
+
+<section id="wish" class="reveal">
+  <div class="eyebrow">A Christmas wish</div>
+  <h2>For you</h2>
+  <div class="card">
+    <p id="greet">Dear you,</p>
+    <p>I wanted to send you something warmer than a regular text this Christmas.</p>
+    <p>You have a way of making ordinary days feel brighter, and I've been smiling more since you came into my life. I hope this season brings you cozy evenings, good food, people you love, and every wish you quietly made.</p>
+    <p>Whatever the new year brings, I hope it brings you plenty of reasons to laugh.</p>
+    <p class="sig" id="sig">With a warm heart 🎄</p>
+  </div>
+</section>
+
+<section id="reasons" class="reveal">
+  <div class="eyebrow">Tap to open</div>
+  <h2>Things I like about you</h2>
+  <p class="hintline">Just a few of them. The list is long.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="wishes" class="reveal">
+  <div class="eyebrow">My Christmas list</div>
+  <h2>What I wish for you</h2>
+  <div class="card">
+    <div class="wish"><span>☕</span><div><b>Slow mornings</b><br>With a warm drink and nowhere you need to be.</div></div>
+    <div class="wish"><span>😂</span><div><b>Big laughs</b><br>The kind that make your cheeks hurt.</div></div>
+    <div class="wish"><span>🌟</span><div><b>Your dreams coming true</b><br>Especially the ones you haven't told anyone.</div></div>
+    <div class="wish"><span>💌</span><div><b>And maybe, a little time with me</b><br>Which brings me to the next part.</div></div>
+  </div>
+</section>
+
+<section id="ask" class="reveal">
+  <div class="eyebrow">One last thing</div>
+  <h2 id="q">Will you go on a date with me? 💌</h2>
+  <div class="btns" id="btns">
+    <button class="primary" id="yes">Yes, I'd love to 💖</button>
+    <button class="ghost" id="no">No</button>
+  </div>
+  <div class="hintline" id="hint" style="min-height:26px"></div>
+
+  <div id="after">
+    <div class="card" style="text-align:center">
+      <div style="font-size:42px">🎉</div>
+      <p style="font-size:24px;color:var(--gold)">You said yes!</p>
+      <p>I'm officially the happiest person right now. Pick what sounds good and a day that works for you:</p>
+    </div>
+    <div class="opts" id="opts">
+      <button class="opt" aria-pressed="false" data-v="hot chocolate and a walk under the Christmas lights"><span>☕</span><span>Hot chocolate and a walk under the lights</span></button>
+      <button class="opt" aria-pressed="false" data-v="dinner at a place you choose"><span>🍝</span><span>Dinner, at a place you choose</span></button>
+      <button class="opt" aria-pressed="false" data-v="a movie night with way too many snacks"><span>🎬</span><span>Movie night with way too many snacks</span></button>
+      <button class="opt" aria-pressed="false" data-v="a surprise that you plan"><span>🎁</span><span>Surprise me, you plan it</span></button>
+    </div>
+    <div class="row">
+      <label>Day <input type="date" id="day"></label>
+      <label>Time <input type="time" id="time"></label>
+    </div>
+    <div id="msg" role="status"></div>
+    <div class="row">
+      <a class="btn primary" id="wa" href="#" target="_blank" rel="noopener" style="display:none">Send my reply 💌</a>
+      <button class="gold" id="copy">Copy my reply</button>
+    </div>
+  </div>
+</section>
+
+<footer>Made with love, and a little bit of nerves 🎄</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
