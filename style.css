@@ -74,3 +74,14 @@ footer{position:relative;z-index:1;text-align:center;opacity:.55;padding:30px 20
 #teaser{min-height:60px;transition:opacity .3s}
 
 #lock h1{font-size:clamp(26px,6vw,44px)}
+
+/* open-surprise animation */
+#opening{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(244,213,141,.35),rgba(15,10,20,.92) 70%);opacity:0;pointer-events:none}
+#opening.go{display:flex;animation:ofade 2s ease forwards}
+#opening .ob{font-size:96px;animation:oburst 1.5s ease forwards}
+#opening .ot{margin-top:10px;font-style:italic;color:var(--gold);font-size:20px;animation:ofade 1.5s ease forwards}
+@keyframes ofade{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes oburst{0%{transform:scale(.6) rotate(0)}25%{transform:scale(1.1) rotate(-12deg)}40%{transform:scale(1.1) rotate(12deg)}55%{transform:scale(1.2) rotate(-8deg)}75%{transform:scale(1.5);opacity:1}100%{transform:scale(3);opacity:0}}
+#wish .card{transform-origin:top center}
+#wish.pop .card{animation:cardpop .9s cubic-bezier(.2,1.2,.3,1)}
+@keyframes cardpop{0%{opacity:0;transform:scale(.85) translateY(30px)}100%{opacity:1;transform:none}}
