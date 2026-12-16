@@ -108,3 +108,9 @@ section{scroll-margin-top:40px}
 .hearts{position:fixed;inset:0;z-index:99;pointer-events:none;overflow:hidden}
 .hearts i{position:absolute;bottom:-40px;font-style:normal;animation:floatup 1.6s ease-in forwards}
 @keyframes floatup{to{transform:translateY(-110vh) rotate(20deg);opacity:.2}}
+
+/* music button */
+#musicbtn{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;padding:0;border-radius:50%;font-size:22px;line-height:1;
+  background:rgba(255,248,236,.14);border:1px solid rgba(244,213,141,.45);color:var(--ink);backdrop-filter:blur(6px);cursor:pointer}
+#musicbtn.wait{animation:mpulse 1.8s infinite}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 rgba(244,213,141,.6)}100%{box-shadow:0 0 0 16px rgba(244,213,141,0)}}
