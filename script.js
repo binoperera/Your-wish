@@ -92,6 +92,16 @@
     $('btns').style.display='none';no.style.display='none';hint.style.display='none';
     $('q').textContent='You said yes! 💖';
     confetti();
-    setTimeout(function(){window.location.href='yes.html'},1600);
+    // floating hearts, then a pink heart wipe, then go to the next page
+    var hs=document.createElement('div');hs.className='hearts';
+    for(var k=0;k<26;k++){var hh=document.createElement('i');hh.textContent=['💖','💗','💕','❤️'][k%4];
+      hh.style.left=(Math.random()*100)+'%';hh.style.fontSize=(18+Math.random()*26)+'px';
+      hh.style.animationDelay=(Math.random()*.7)+'s';hs.appendChild(hh)}
+    document.body.appendChild(hs);
+    setTimeout(function(){
+      var w=document.createElement('div');w.className='wipe on';w.innerHTML='<span>💖</span>';
+      document.body.appendChild(w);
+    },900);
+    setTimeout(function(){window.location.href='yes.html'},1900);
   });
 })();
