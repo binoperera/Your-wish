@@ -19,6 +19,7 @@
     var cols=['#f4d58d','#e0475b','#ffffff','#7bd88f','#ff9fb2'];
     for(var i=0;i<160;i++)conf.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*15,vy:Math.random()*-13-2,g:.28,r:Math.random()*5+3,c:cols[i%5],a:1});
   }
+  if(window.Music)Music.auto('romance');
   setTimeout(confetti,300);setTimeout(confetti,1400);
 
   // choices + reply
