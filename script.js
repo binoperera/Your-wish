@@ -88,7 +88,12 @@
     var t=r[1].replace(/&/g,'&amp;').replace(/</g,'&lt;');
     return '<button class="flip" aria-label="Reveal a reason"><div class="in2"><div class="face front">'+r[0]+'</div><div class="face back">'+t+'</div></div></button>';
   }).join('');
-  $('grid').addEventListener('click',function(e){var b=e.target.closest('.flip');if(b)b.classList.toggle('on')});
+  $('grid').addEventListener('click',function(e){
+    var b=e.target.closest('.flip');if(!b)return;
+    var open=b.classList.contains('on');
+    document.querySelectorAll('#grid .flip.on').forEach(function(f){f.classList.remove('on')}); // close any other open card
+    if(!open)b.classList.add('on');
+  });
 
   // scroll reveal
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
