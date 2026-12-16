@@ -85,3 +85,4 @@ footer{position:relative;z-index:1;text-align:center;opacity:.55;padding:30px 20
 #wish .card{transform-origin:top center}
 #wish.pop .card{animation:cardpop .9s cubic-bezier(.2,1.2,.3,1)}
 @keyframes cardpop{0%{opacity:0;transform:scale(.85) translateY(30px)}100%{opacity:1;transform:none}}
+section{scroll-margin-top:40px}
