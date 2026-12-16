@@ -60,3 +60,15 @@ input[type=date],input[type=time]{font:inherit;font-size:17px;padding:10px 14px;
 #lock .gift{font-size:76px;animation:bob 2s infinite}
 body.locked{overflow:hidden}
 footer{position:relative;z-index:1;text-align:center;opacity:.55;padding:30px 20px 50px;font-size:14px}
+
+/* lock screen extras */
+.lights{position:absolute;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:14px;animation:blink 1.6s infinite}
+.lights i::before{content:"";position:absolute;top:-14px;left:0;right:0;height:2px;background:rgba(255,248,236,.25)}
+@keyframes blink{50%{opacity:.25;transform:scale(.85)}}
+.giftbtn{background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.giftbtn .gift{display:block;font-size:84px;line-height:1.2}
+.shake{animation:shake .6s}
+@keyframes shake{20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+.trees{margin-top:26px;font-size:30px;letter-spacing:.3em;opacity:.9}
+#teaser{min-height:60px;transition:opacity .3s}
