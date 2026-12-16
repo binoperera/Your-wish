@@ -19,7 +19,17 @@
   <h1 id="lockTitle" style="font-size:clamp(32px,8vw,54px)">Your surprise is wrapped</h1>
   <p class="lead" id="teaser">It unlocks on Christmas, right at midnight. Come back then 🎄</p>
   <div class="count" id="count2" aria-label="Time until it opens"></div>
+  <button class="ghost" id="playbtn" type="button">🎮 Play a game while you wait</button>
   <div class="trees" aria-hidden="true">🎄 ⛄ 🎄 ⭐ 🎄 ⛄ 🎄</div>
+
+  <div id="game" hidden>
+    <div class="ghead"><span>🎁 Catch the gifts</span><b id="gscore">0</b><span id="glives" aria-label="Lives">❤️❤️❤️</span><button id="gclose" type="button" aria-label="Close game">✕</button></div>
+    <div class="gwrap">
+      <canvas id="gcanvas"></canvas>
+      <div id="gover" hidden><b id="gmsg"></b><p id="gres"></p><button class="primary" id="gagain" type="button">Play again</button></div>
+    </div>
+    <p class="hintline">Drag to move the basket. Catch gifts, stars and hearts. Dodge the coal 🪨</p>
+  </div>
 </div>
 
 <div id="opening" aria-hidden="true"><div class="ob">🎁</div><div class="ot">Opening...</div></div>
@@ -78,10 +88,11 @@
   <div class="hintline" id="hint" style="min-height:26px"></div>
 </section>
 
-<footer>Made with love, and a little bit of nerves 🎄 by Nimsara</footer>
+<footer>Made with love, and a little bit of nerves 🎄 By Nimsara</footer>
 
 <script src="config.js"></script>
 <script src="music.js"></script>
 <script src="script.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
