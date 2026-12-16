@@ -19,6 +19,18 @@
   function unlock(){unlocked=true;lockEl.className='gone';lockEl.style.display='none';document.body.classList.remove('locked');window.scrollTo(0,0)}
   if(CONFIG.lock&&!preview&&new Date(CONFIG.christmas)-new Date()>0){lockEl.style.display='flex';document.body.classList.add('locked')}
   addEventListener('hashchange',function(){if(/preview/.test(location.hash)&&!unlocked)unlock()});
+  // open-surprise animation
+  var ob=$('openbtn'),busy=false;
+  if(ob)ob.addEventListener('click',function(e){
+    e.preventDefault();if(busy)return;busy=true;
+    var o=$('opening');o.className='go';confetti();
+    setTimeout(function(){
+      var w=$('wish');w.classList.add('in');
+      w.scrollIntoView({behavior:'smooth',block:'start'});
+      w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop');confetti();
+    },1100);
+    setTimeout(function(){o.className='';busy=false},2100);
+  });
   // lock screen extras
   var cols=['#e0475b','#f4d58d','#7bd88f','#6ec6ff','#ff9fb2'],L=document.querySelector('.lights'),li='';
   for(var k=0;k<14;k++)li+='<i style="position:relative;background:'+cols[k%5]+';box-shadow:0 0 10px '+cols[k%5]+';animation-delay:'+(k%5)*.3+'s"></i>';
