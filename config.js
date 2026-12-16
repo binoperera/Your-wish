@@ -1,8 +1,8 @@
 /* =========== CONFIG: change these, then deploy =========== */
 var CONFIG = {
-  herName: "",            // her name, e.g. "Anna". Leave "" to keep it generic.
-  myName: "",             // your name, e.g. "Sam"
-  whatsapp: "",           // your number with country code, digits only, e.g. "94771234567". Leave "" to hide the send button.
+  herName: "Reshma",            // her name, e.g. "Anna". Leave "" to keep it generic.
+  myName: "Nimsara",             // your name, e.g. "Sam"
+  whatsapp: "+94740042439",           // your number with country code, digits only, e.g. "94771234567". Leave "" to hide the send button.
   christmas: "2026-12-25T00:00:00",   // unlock moment, in HER device's local time
   lock: true,             // true = hidden until the date above. false = open now.
   // To preview while locked, open your link with #preview at the end.
