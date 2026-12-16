@@ -1,8 +1,46 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
   var her=CONFIG.herName.trim(), me=CONFIG.myName.trim();
-  if(her){$('title').textContent="Merry Christmas, "+her;$('greet').textContent="Dear "+her+",";document.title="Something for you, "+her+" 🎄"}
-  if(me){$('sig').textContent="With a warm heart, "+me+" 🎄"}
+  if(her){$('title').textContent="Merry Christmas, "+her;document.title="Something for you, "+her+" 🎄"}
+
+  // wishes list
+  var wl=$('wishlist');
+  (CONFIG.wishes||[]).forEach(function(w){
+    var row=document.createElement('div');row.className='wish';
+    var e=document.createElement('span');e.textContent=w[0];
+    var d=document.createElement('div'),b=document.createElement('b');b.textContent=w[1];
+    d.appendChild(b);d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(w[2]));
+    row.appendChild(e);row.appendChild(d);wl.appendChild(row);
+  });
+
+  // letter with typewriter effect
+  var letter=$('letter'),spans=[],typed=false,tmr=null;
+  (function buildLetter(){
+    var nm=her||'you';
+    var lines=[{t:'Dear '+nm+',',c:''}].concat((CONFIG.letter||[]).map(function(t){return {t:t.replace(/\{name\}/g,nm),c:''}}));
+    lines.push({t:(CONFIG.signoff||'With a warm heart')+(me?', '+me:'')+' 🎄',c:'sig'});
+    lines.forEach(function(L){
+      var p=document.createElement('p');if(L.c)p.className=L.c;
+      L.t.split(' ').forEach(function(word,wi,arr){
+        var w=document.createElement('span');w.className='w';
+        Array.from(word).forEach(function(ch){var s=document.createElement('span');s.className='c';s.textContent=ch;w.appendChild(s);spans.push(s)});
+        p.appendChild(w);if(wi<arr.length-1)p.appendChild(document.createTextNode(' '));
+      });
+      letter.appendChild(p);
+    });
+  })();
+  function showAll(){clearInterval(tmr);spans.forEach(function(s){s.classList.add('on')});$('skip').style.opacity=0}
+  function typeLetter(){
+    if(typed)return;typed=true;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){showAll();return}
+    var i=0,step=Math.max(10,Math.min(32,9000/spans.length));
+    tmr=setInterval(function(){
+      spans[i].classList.add('on');i++;
+      if(i>=spans.length){clearInterval(tmr);$('skip').style.opacity=0}
+    },step);
+  }
+  letter.addEventListener('click',showAll);
+  new IntersectionObserver(function(es,ob){es.forEach(function(e){if(e.isIntersecting){setTimeout(typeLetter,500);ob.disconnect()}})},{threshold:.4}).observe(letter);
 
   // countdown
   function pad(n){return n<10?'0'+n:n}
