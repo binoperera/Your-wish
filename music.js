@@ -98,19 +98,22 @@
   }
   function onState(){if(ctx.state==='running')run();else ui()}
 
+  function kick(){ // resume the audio engine, then play (works on desktop and iPhone)
+    try{var p=ctx.resume();if(p&&p.then)p.then(run,function(){})}catch(e){}
+    run();
+  }
   var api={
     auto:function(track){ // start this track unless the visitor muted it
       want=track;
       if(store('music')==='off'){ui();return}
       if(!ensure())return;
       if(playing&&current!==track)halt();
-      try{ctx.resume()}catch(e){}
-      run();ui();
+      kick();ui();
     },
     toggle:function(){
       if(playing){store('music','off');halt();return}
       store('music','on');if(!ensure())return;
-      try{ctx.resume()}catch(e){}run();ui();
+      kick();ui();
     },
     get playing(){return playing},
     _analyser:function(){return analyser}
@@ -118,26 +121,28 @@
   window.Music=api;
 
   /* ---------- button ---------- */
-  var btn;
+  var btn,lab;
   function ui(){
     if(!btn)return;
     btn.textContent=playing?'🔊':'🔇';
     btn.className=playing?'on':(store('music')==='off'?'':'wait');
     btn.title=playing?'Music on, tap to mute':'Tap for music';
+    if(lab)lab.style.display=playing||store('music')==='off'?'none':'block';
     btn.setAttribute('aria-label',btn.title);
   }
   function mk(){
     btn=document.createElement('button');btn.id='musicbtn';btn.type='button';
     btn.addEventListener('click',function(e){e.stopPropagation();api.toggle()});
-    document.body.appendChild(btn);ui();
+    lab=document.createElement('div');lab.id='musiclab';lab.textContent='Tap for music 🎵';
+    document.body.appendChild(lab);document.body.appendChild(btn);ui();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mk);else mk();
   // browsers only allow sound after a tap: start on the first tap if music is wanted
-  ['pointerdown','keydown','touchstart'].forEach(function(ev){
+  ['pointerdown','click','touchend','keydown'].forEach(function(ev){
     addEventListener(ev,function(e){
       if(playing||!want||store('music')==='off')return;
       if(e.target&&e.target.id==='musicbtn')return;
-      if(!ensure())return;try{ctx.resume()}catch(x){}run();
+      if(!ensure())return;kick();
     },true);
   });
 })();
