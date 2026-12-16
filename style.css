@@ -114,3 +114,4 @@ section{scroll-margin-top:40px}
   background:rgba(255,248,236,.14);border:1px solid rgba(244,213,141,.45);color:var(--ink);backdrop-filter:blur(6px);cursor:pointer}
 #musicbtn.wait{animation:mpulse 1.8s infinite}
 @keyframes mpulse{0%{box-shadow:0 0 0 0 rgba(244,213,141,.6)}100%{box-shadow:0 0 0 16px rgba(244,213,141,0)}}
+#musiclab{position:fixed;right:72px;bottom:26px;z-index:70;font-size:14px;color:var(--gold);background:rgba(15,10,20,.6);padding:6px 12px;border-radius:999px;pointer-events:none;animation:mpulse 1.8s infinite}
