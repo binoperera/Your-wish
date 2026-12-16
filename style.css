@@ -130,3 +130,10 @@ section{scroll-margin-top:40px}
 #gover[hidden]{display:none}
 #gover b{font-size:28px;color:var(--gold)}
 #gover p{margin:0 0 12px}
+
+/* typewriter letter */
+#letter .w{display:inline-block;white-space:nowrap}
+#letter .c{opacity:0;transition:opacity .25s}
+#letter .c.on{opacity:1}
+#letter{cursor:pointer;min-height:120px}
+#skip{transition:opacity .4s}
