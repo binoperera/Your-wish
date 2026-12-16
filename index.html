@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Something for you 🎄</title>
-<meta name="description" content="A little Christmas surprise, made just for you.">
-<meta property="og:title" content="Something for you 🎄">
-<meta property="og:description" content="A little Christmas surprise, made just for you.">
+<title>A little something for you 🎄</title>
+<meta name="description" content="Open it when you have a quiet moment.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A little something for you 🎄">
+<meta property="og:description" content="Open it when you have a quiet moment.">
+<meta property="og:image" content="https://your-wish-murex.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://your-wish-murex.vercel.app/og.png">
+<meta name="theme-color" content="#0f2a22">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -51,13 +58,8 @@
 <section id="wish" class="reveal">
   <div class="eyebrow">A Christmas wish</div>
   <h2>For you</h2>
-  <div class="card">
-    <p id="greet">Dear you,</p>
-    <p>I wanted to send you something warmer than a regular text this Christmas.</p>
-    <p>You have a way of making ordinary days feel brighter, and I've been smiling more since you came into my life. I hope this season brings you cozy evenings, good food, people you love, and every wish you quietly made.</p>
-    <p>Whatever the new year brings, I hope it brings you plenty of reasons to laugh.</p>
-    <p class="sig" id="sig">With a warm heart 🎄</p>
-  </div>
+  <div class="card" id="letter" aria-live="polite"></div>
+  <p class="hintline" id="skip" style="margin-top:10px">Tap the letter to show it all</p>
 </section>
 
 <section id="reasons" class="reveal">
@@ -70,12 +72,7 @@
 <section id="wishes" class="reveal">
   <div class="eyebrow">My Christmas list</div>
   <h2>What I wish for you</h2>
-  <div class="card">
-    <div class="wish"><span>☕</span><div><b>Slow mornings</b><br>With a warm drink and nowhere you need to be.</div></div>
-    <div class="wish"><span>😂</span><div><b>Big laughs</b><br>The kind that make your cheeks hurt.</div></div>
-    <div class="wish"><span>🌟</span><div><b>Your dreams coming true</b><br>Especially the ones you haven't told anyone.</div></div>
-    <div class="wish"><span>💌</span><div><b>And maybe, a little time with me</b><br>Which brings me to the next part.</div></div>
-  </div>
+  <div class="card" id="wishlist"></div>
 </section>
 
 <section id="ask" class="reveal">
@@ -88,7 +85,7 @@
   <div class="hintline" id="hint" style="min-height:26px"></div>
 </section>
 
-<footer>Made with love, and a little bit of nerves 🎄 By Nimsara</footer>
+<footer>Made with love, and a little bit of nerves 🎄 BY NIMSARA</footer>
 
 <script src="config.js"></script>
 <script src="music.js"></script>
