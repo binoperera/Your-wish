@@ -1,8 +1,8 @@
 /* =========== CONFIG: change these, then deploy =========== */
 var CONFIG = {
   herName: "",            // her name, e.g. "Anna". Leave "" to keep it generic.
-  myName: "Nimsara",             // your name, e.g. "Sam"
-  whatsapp: "+94740042439",        // your number with country code, digits only, e.g. "94771234567". Leave "" to hide the send button.
+  myName: "",             // your name, e.g. "Sam"
+  whatsapp: "",           // your number with country code, digits only, e.g. "94771234567". Leave "" to hide the send button.
   christmas: "2026-12-25T00:00:00",   // unlock moment, in HER device's local time
   lock: true,             // true = hidden until the date above. false = open now.
   // To preview while locked, open your link with #preview at the end.
@@ -13,6 +13,9 @@ var CONFIG = {
     "Whatever the new year brings, I hope it brings you plenty of reasons to laugh."
   ],
   signoff: "With a warm heart",          // your name is added after it automatically
+  // ===== NO-PRESSURE LINES (shown near the question) =====
+  noPressure: "Whatever your answer is, I'm glad I made this for you.",
+  softNo: "That's completely okay. Thank you for opening this and for being you. Merry Christmas 🎄",
   // ===== WHAT I WISH FOR YOU: [emoji, title, line] =====
   wishes: [
     ["☕","Slow mornings","With a warm drink and nowhere you need to be."],
@@ -30,3 +33,27 @@ var CONFIG = {
     ["🌙","You're the person I think about at night"]
   ]
 };
+
+/* Reads personal details from the link (?c=...) made by create.html. If there is no ?c=, the values above are used. */
+(function(){
+  try{
+    var q=new URLSearchParams(location.search).get('c');if(!q)return;
+    var s=q.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';
+    var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    var j=JSON.parse(new TextDecoder().decode(u));
+    function str(v,n){return typeof v==='string'?v.slice(0,n):null}
+    function pairs(a,k,lens){return Array.isArray(a)?a.slice(0,k).map(function(r){return lens.map(function(n,x){return str(Array.isArray(r)?r[x]:'',n)||''})}):null}
+    var v;
+    if((v=str(j.h,40))!==null)CONFIG.herName=v;
+    if((v=str(j.m,40))!==null)CONFIG.myName=v;
+    if((v=str(j.w,20))!==null)CONFIG.whatsapp=v.replace(/\D/g,'');
+    if((v=str(j.d,25))!==null&&!isNaN(new Date(v)))CONFIG.christmas=v;
+    if(typeof j.k==='boolean')CONFIG.lock=j.k;
+    if((v=str(j.s,60))!==null)CONFIG.signoff=v;
+    if((v=str(j.p,160))!==null)CONFIG.noPressure=v;
+    if((v=str(j.n,260))!==null)CONFIG.softNo=v;
+    if(Array.isArray(j.t))CONFIG.letter=j.t.slice(0,8).map(function(t){return str(t,900)||''}).filter(Boolean);
+    if((v=pairs(j.r,6,[8,140])))CONFIG.reasons=v.filter(function(r){return r[1]});
+    if((v=pairs(j.x,4,[8,60,140])))CONFIG.wishes=v.filter(function(r){return r[1]});
+  }catch(e){}
+})();
