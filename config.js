@@ -38,7 +38,13 @@ var CONFIG = {
 /* Reads personal details from the link (?c=...) made by create.html. If there is no ?c=, the values above are used. */
 (function(){
   try{
-    var q=new URLSearchParams(location.search).get('c');if(!q)return;
+    var sp=new URLSearchParams(location.search),q=sp.get('c'),sid=sp.get('s');
+    if(!q&&sid&&/^[A-Za-z0-9]{4,12}$/.test(sid)){ // short link: fetch the saved details (synchronously, so the page builds with them)
+      var x=new XMLHttpRequest();x.open('GET','api/get?id='+sid,false);
+      try{x.send()}catch(e){}
+      if(x.status===200){try{q=JSON.parse(x.responseText).c}catch(e){}}
+    }
+    if(!q)return;
     var s=q.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';
     var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     var j=JSON.parse(new TextDecoder().decode(u));
