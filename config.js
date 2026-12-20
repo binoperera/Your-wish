@@ -4,6 +4,7 @@ var CONFIG = {
   myName: "",             // your name, e.g. "Sam"
   whatsapp: "",           // your number with country code, digits only, e.g. "94771234567". Leave "" to hide the send button.
   christmas: "2026-12-25T00:00:00",   // unlock moment, in HER device's local time
+  showCreateLink: true,   // shows "Your partner is waiting for your message" with a link to create.html. Set false on a page you send to someone special.
   lock: true,             // true = hidden until the date above. false = open now.
   // To preview while locked, open your link with #preview at the end.
   // ===== THE LETTER (use {name} for her name; it becomes "you" if herName is empty) =====
