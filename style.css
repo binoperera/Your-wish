@@ -137,3 +137,26 @@ section{scroll-margin-top:40px}
 #letter .c.on{opacity:1}
 #letter{cursor:pointer;min-height:120px}
 #skip{transition:opacity .4s}
+
+/* creator page */
+.cform{max-width:680px;margin:0 auto;padding:30px 20px 80px;position:relative;z-index:1}
+.cform h1{text-align:center;font-size:clamp(28px,6vw,42px)}
+.cform .lead{text-align:center}
+.cform fieldset{border:1px solid var(--line);background:var(--card);border-radius:18px;margin:18px 0;padding:18px 18px 8px}
+.cform legend{color:var(--gold);padding:0 8px;font-size:18px}
+.cform label{display:block;margin:0 0 12px;font-size:15px;opacity:.95}
+.cform label small{display:block;opacity:.65;font-style:italic;margin-top:2px}
+.cform input[type=text],.cform input[type=tel],.cform input[type=datetime-local],.cform input[type=password],.cform textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;margin-top:5px;border-radius:12px;border:1px solid var(--line);background:rgba(255,248,236,.09);color:var(--ink);color-scheme:dark}
+.cform textarea{min-height:150px;resize:vertical;line-height:1.5}
+.cform .pair{display:grid;grid-template-columns:70px 1fr;gap:8px;margin-bottom:8px}
+.cform .pair3{display:grid;grid-template-columns:70px 1fr;gap:8px;margin-bottom:12px}
+.cform .pair3 input:nth-child(3){grid-column:2}
+.cform .pair input,.cform .pair3 input{margin-top:0}
+.cform .chk{display:flex;gap:10px;align-items:flex-start}
+.cform .chk input{margin-top:5px;width:18px;height:18px}
+#result{display:none}
+#linkbox{word-break:break-all;background:rgba(0,0,0,.3);border-radius:12px;padding:12px;font-size:14px;margin:10px 0;max-height:130px;overflow:auto;text-align:left}
+.cform .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.warn{color:#ffb4bf;font-size:14px;text-align:center;min-height:20px}
+#gate{max-width:420px;margin:90px auto;text-align:center;padding:0 20px;position:relative;z-index:1}
+html{background:#1b0f1f}
