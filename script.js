@@ -4,7 +4,7 @@
   if(her){$('title').textContent="Merry Christmas, "+her;document.title="Something for you, "+her+" 🎄"}
 
   // link to the creator page (hidden on personal links and when switched off in config.js)
-  if(CONFIG.showCreateLink!==false&&!/[?&]c=/.test(location.search)){
+  if(CONFIG.showCreateLink!==false&&!/[?&][cs]=/.test(location.search)){
     document.querySelectorAll('.cta').forEach(function(a){a.style.display='inline-block'});
   }
 
