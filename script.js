@@ -3,6 +3,11 @@
   var her=CONFIG.herName.trim(), me=CONFIG.myName.trim();
   if(her){$('title').textContent="Merry Christmas, "+her;document.title="Something for you, "+her+" 🎄"}
 
+  // link to the creator page (hidden on personal links and when switched off in config.js)
+  if(CONFIG.showCreateLink!==false&&!/[?&]c=/.test(location.search)){
+    document.querySelectorAll('.cta').forEach(function(a){a.style.display='inline-block'});
+  }
+
   // wishes list
   var wl=$('wishlist');
   (CONFIG.wishes||[]).forEach(function(w){
