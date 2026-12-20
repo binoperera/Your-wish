@@ -85,8 +85,8 @@
 
   // reasons
   $('grid').innerHTML=CONFIG.reasons.map(function(r){
-    var t=r[1].replace(/&/g,'&amp;').replace(/</g,'&lt;');
-    return '<button class="flip" aria-label="Reveal a reason"><div class="in2"><div class="face front">'+r[0]+'</div><div class="face back">'+t+'</div></div></button>';
+    var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+    return '<button class="flip" aria-label="Reveal a reason"><div class="in2"><div class="face front">'+esc(r[0]||'💖')+'</div><div class="face back">'+esc(r[1])+'</div></div></button>';
   }).join('');
   $('grid').addEventListener('click',function(e){
     var b=e.target.closest('.flip');if(!b)return;
@@ -118,16 +118,29 @@
 
   // dodging No
   var no=$('no'),yes=$('yes'),hint=$('hint'),tries=0;
-  var lines=['Nice try 😏','Are you sure?','The button is shy today','Think about it once more 🥺','That one is stuck on Yes','Just press Yes 💖'];
+  var lines=['Nice try 😏','Are you sure?','The button is shy today','Okay, okay, I will stop teasing 🤍'],soft=false;
+  $('nopress').textContent=CONFIG.noPressure||'';
+  function settle(){ // after a few playful dodges the No button calms down and becomes a kind way out
+    soft=true;no.style.position='';no.style.left='';no.style.top='';
+    no.textContent='Maybe later 🤍';yes.style.transform='';
+  }
   function dodge(e){
+    if(soft)return;
     if(e&&e.cancelable)e.preventDefault();
     tries++;hint.textContent=lines[Math.min(tries-1,lines.length-1)];
+    if(tries>=lines.length){settle();return}
     no.style.position='fixed';
     var w=no.offsetWidth,h=no.offsetHeight;
     no.style.left=Math.max(8,Math.random()*(innerWidth-w-16))+'px';
     no.style.top=Math.max(8,Math.random()*(innerHeight-h-16))+'px';
-    yes.style.transform='scale('+Math.min(1+tries*.12,1.7)+')';
+    yes.style.transform='scale('+Math.min(1+tries*.12,1.5)+')';
   }
+  no.addEventListener('click',function(){
+    if(!soft)return;
+    $('btns').style.display='none';$('q').textContent='Thank you for telling me 🤍';
+    hint.style.fontSize='18px';hint.style.fontStyle='normal';
+    hint.textContent=CONFIG.softNo||"That's completely okay. Merry Christmas 🎄";
+  });
   no.addEventListener('mouseenter',dodge);
   no.addEventListener('touchstart',dodge,{passive:false});
   no.addEventListener('click',dodge);
@@ -147,6 +160,6 @@
       var w=document.createElement('div');w.className='wipe on';w.innerHTML='<span>💖</span>';
       document.body.appendChild(w);
     },900);
-    setTimeout(function(){window.location.href='yes.html'},1900);
+    setTimeout(function(){window.location.href='yes.html'+location.search},1900);
   });
 })();
