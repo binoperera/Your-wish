@@ -62,16 +62,33 @@
     return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   }
   var link='';
+  function show(url,note){
+    link=url;
+    $('linkbox').textContent=link;
+    $('preview').href=link+(link.indexOf('?')>-1?'':'')+'#preview';$('test').href=link;
+    $('result').style.display='block';
+    $('len').textContent=note;
+    $('copy').textContent='Copy link';
+    $('result').scrollIntoView({behavior:'smooth',block:'center'});
+  }
   $('f').addEventListener('submit',function(e){
     e.preventDefault();
     var o=collect(),base=new URL('./',location.href).href;
-    link=Object.keys(o).length?base+'?c='+encode(o):base;
-    $('linkbox').textContent=link;
-    $('preview').href=link+'#preview';$('test').href=link;
-    $('result').style.display='block';
-    var n=link.length;
-    $('len').textContent='Link length: '+n+' characters'+(n>3000?'. That is long, so shorten the letter if a chat app cuts it off.':'. Good size for chat apps.');
-    $('result').scrollIntoView({behavior:'smooth',block:'center'});
+    if(!Object.keys(o).length){show(base,'No changes made, so this is the plain page.');return}
+    var enc=encode(o),longLink=base+'?c='+enc,btn=$('make');
+    btn.disabled=true;btn.textContent='Making your link...';
+    function done(){btn.disabled=false;btn.textContent='Create my link 💌'}
+    fetch(base+'api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:enc})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
+      .then(function(x){
+        done();
+        if(x.ok&&x.d.id)show(base+'?s='+x.d.id,'Short link ('+(base.length+3+x.d.id.length)+' characters). Saved for about 13 months.');
+        else{
+          var why=x.d&&x.d.error==='too_many'?'Too many links made this hour, so this is the long version. Try again later for a short one.':'The short-link database is not connected yet, so this is the long version. It works the same.';
+          show(longLink,why+' ('+longLink.length+' characters)');
+        }
+      })
+      .catch(function(){done();show(longLink,'Could not reach the short-link service, so this is the long version. It works the same. ('+longLink.length+' characters)')});
   });
   $('copy').addEventListener('click',function(){
     var b=this;
